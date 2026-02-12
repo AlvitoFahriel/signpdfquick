@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign PDF Online Free - SignPdfQuick</title>
+    <meta name="description" content="Upload, sign and download PDFs instantly. Free online PDF signing. No signup. No uploads. Works on mobile.">
+    <meta name="keywords" content="sign pdf, sign pdf online, free pdf signer, sign document online, sign pdf without login, pdf signature, e-sign pdf, electronic signature">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://signpdfquick.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://signpdfquick.com/">
+    <meta property="og:title" content="Sign PDF Online Free - SignPdfQuick">
+    <meta property="og:description" content="Upload, sign and download PDFs instantly. Free online PDF signing. No signup. No uploads. Works on mobile.">
+    <meta property="og:site_name" content="SignPdfQuick">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sign PDF Online Free - SignPdfQuick">
+    <meta name="twitter:description" content="Upload, sign and download PDFs instantly. Free. Private. Works on mobile.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SignPdfQuick","url":"https://signpdfquick.com","description":"Sign PDF online for free. No login, no watermark. Everything happens in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+<header class="header"><div class="wrap header-row">
+    <a href="/" class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#2563eb"/><path d="M9 22c2-4 4-8 6-6s3 4 5 0 3-6 4-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> Sign<strong>PdfQuick</strong></a>
+    <span class="motto">Upload &rarr; Sign &rarr; Download. Nothing&nbsp;else.</span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+    <h1>Sign PDF Online Free</h1>
+    <p class="hero-sub">No login &bull; No watermark &bull; 100%&nbsp;private</p>
+</div></section>
+
+<div class="wrap main-grid">
+<main class="main-col">
+
+    <!-- UPLOAD -->
+    <div id="upload-zone" class="card upload-card">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload PDF">
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none"><rect x="4" y="8" width="40" height="32" rx="6" stroke="#2563eb" stroke-width="2.5" fill="#eff6ff"/><path d="M24 18v12M18 24l6-6 6 6" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="drop-main">Drag &amp; Drop your PDF here</p>
+            <p class="drop-sub">or <span class="link-action">click to browse</span></p>
+            <input type="file" id="file-input" accept="application/pdf" hidden>
+        </div>
+    </div>
+
+    <!-- PDF VIEWER -->
+    <div id="pdf-section" class="card" style="display:none;">
+        <div class="toolbar">
+            <button id="btn-change" class="btn-sm btn-ghost">&#8592; Change&nbsp;PDF</button>
+            <div class="page-nav">
+                <button id="prev-page" class="btn-sm">&lsaquo;</button>
+                <span id="page-info">1 / 1</span>
+                <button id="next-page" class="btn-sm">&rsaquo;</button>
+            </div>
+            <div class="zoom-nav">
+                <button id="zoom-out" class="btn-sm">&minus;</button>
+                <button id="zoom-in" class="btn-sm">+</button>
+                <button id="zoom-fit" class="btn-sm">Fit</button>
+            </div>
+        </div>
+        <div class="pdf-scroll" id="pdf-scroll">
+            <div class="pdf-scroll-inner"><div class="pdf-wrapper" id="pdf-wrapper">
+                <canvas id="pdf-canvas"></canvas>
+                <div id="sig-overlay" class="sig-overlay" style="display:none;">
+                    <img id="sig-img" draggable="false" alt="signature">
+                    <div class="sig-resize" id="sig-resize"></div>
+                    <button class="sig-remove" id="sig-remove">&times;</button>
+                </div>
+            </div></div>
+        </div>
+    </div>
+
+    <!-- SIGNATURE PAD (always below PDF) -->
+    <div id="sig-section" class="card sig-card" style="display:none;">
+        <h2 class="section-title">Draw Your Signature</h2>
+        <div class="sig-pad-wrap" id="sig-pad-wrap"><canvas id="sig-canvas"></canvas></div>
+        <div class="sig-options">
+            <div class="opt-group"><label>Color</label>
+                <div class="color-row">
+                    <button class="cswatch active" data-c="#000000" style="background:#000"></button>
+                    <button class="cswatch" data-c="#1e40af" style="background:#1e40af"></button>
+                    <button class="cswatch" data-c="#dc2626" style="background:#dc2626"></button>
+                </div>
+            </div>
+            <div class="opt-group"><label>Thickness</label>
+                <input type="range" id="pen-size" min="1" max="6" value="2.5" step="0.5">
+            </div>
+        </div>
+        <div class="sig-buttons">
+            <button id="btn-clear" class="btn btn-outline">Clear</button>
+            <button id="btn-save-sig" class="btn btn-secondary">Save Signature</button>
+            <button id="btn-apply" class="btn btn-primary" disabled>Apply to PDF</button>
+        </div>
+    </div>
+
+    <!-- DOWNLOAD -->
+    <div id="download-section" class="card download-card" style="display:none;">
+        <svg class="dl-icon" width="56" height="56" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.5"/><path d="M22 32l8 8 12-14" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>PDF Ready to Download</h2>
+        <button id="btn-download" class="btn btn-primary btn-xl">&#11015; Download Signed PDF</button>
+        <div class="ad-slot ad-after-download"><!-- Google AdSense Slot --><div class="ad-box ad-h">Ad</div></div>
+        <div class="privacy-msg">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1a5 5 0 015 5v2H4V6a5 5 0 015-5z" stroke="#16a34a" stroke-width="1.5" fill="none"/><rect x="2" y="8" width="14" height="9" rx="2" stroke="#16a34a" stroke-width="1.5" fill="#ecfdf5"/></svg>
+            <span>Your files never leave your device.<br>Nothing is uploaded or stored on our servers.</span>
+        </div>
+        <button id="btn-another" class="btn btn-outline" style="margin-top:.75rem;">Sign Another PDF</button>
+    </div>
+
+    <!-- Mobile mid-content ad -->
+    <div class="ad-slot ad-mobile-mid"><!-- Google AdSense Slot --><div class="ad-box ad-h">Ad</div></div>
+
+</main>
+<aside class="sidebar-ad"><!-- Google AdSense Slot --><div class="ad-box ad-v">Ad</div></aside>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section-light" id="how"><div class="wrap">
+    <h2 class="sec-heading">How to Sign a PDF Online</h2>
+    <div class="steps-grid">
+        <div class="step-card"><div class="step-num">1</div><h3>Upload Your PDF</h3><p>Drag &amp; drop or tap to choose any PDF from your device. Nothing leaves your browser.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Draw &amp; Place Signature</h3><p>Use your mouse or finger to draw. Save it, then drag it onto any page of the PDF.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Download Instantly</h3><p>One click and your signed PDF downloads immediately. No watermark, no account needed.</p></div>
+    </div>
+</div></section>
+
+<!-- STATS -->
+<section class="section-stats"><div class="wrap stats-row">
+    <div class="stat"><span class="stat-n" id="c-signed">0</span><span class="stat-l">PDFs Signed</span></div>
+    <div class="stat"><span class="stat-n" id="c-users">0</span><span class="stat-l">Users</span></div>
+    <div class="stat"><span class="stat-n" id="c-sigs">0</span><span class="stat-l">Signatures Created</span></div>
+</div></section>
+
+<!-- SEO CONTENT -->
+<section class="section-seo"><div class="wrap seo-content">
+    <h2>What Is PDF Signing?</h2>
+    <p>PDF signing lets you add your handwritten signature to any PDF document electronically. Instead of printing, signing with a pen, and scanning back, you can do it all in seconds from your browser. Signed PDFs are widely accepted for contracts, agreements, approvals, and everyday paperwork.</p>
+    <h2>Why Sign PDFs Online?</h2>
+    <p>Online PDF signing removes the need for printers, scanners, or desktop software. It works on any device and takes only a few seconds. For freelancers, remote workers, students, and businesses, it saves time and paper every single day.</p>
+    <h2>Why Choose SignPdfQuick?</h2>
+    <p><strong>SignPdfQuick</strong> is the fastest free PDF signer available. Your files never leave your device. There is no registration, no watermark, and no hidden fees. Upload, sign, download. Whether you need to sign a lease, NDA, or permission slip, SignPdfQuick gets it done in under 30 seconds.</p>
+</div></section>
+
+<footer class="footer"><div class="wrap footer-inner">
+    <p>&copy; 2026 SignPdfQuick &mdash; Free online PDF signing tool</p>
+    <p class="footer-kw">Sign PDF online free &bull; PDF signer no login &bull; Sign documents online &bull; Free electronic signature</p>
+</div></footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
