@@ -31,7 +31,3 @@ We do not upload, store, or process any documents on our servers.
 
 ---
 
-## Live Website
-
-https://signpdfquick.com
-
